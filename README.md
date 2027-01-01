@@ -7,9 +7,9 @@ Slides and posters by Adriano Rutz, published as a [Quarto](https://quarto.org/)
 
 - `<date>_<PLACE>.qmd`: metadata and page for one event. `index.qmd` lists them and maps those with a `location`.
 - `<date>_<place>/`: the slides, and any queries used in them.
-- `_cache/geocache.json`: coordinates of known locations. A new location is looked up on Nominatim and added here.
+- `_cache/geocache.json`: coordinates of known locations. A new location is looked up on Nominatim and added here if found; otherwise it is left off the map and retried on the next render.
 - `copy_dirs.sh`: copies the top-level directories into `_site/`, as Quarto only renders the `.qmd` files.
-- `postrender.py`: run by Quarto after rendering. Adds the Simple Analytics pixel to each page.
+- `postrender.py`: run by Quarto after rendering. Adds the Simple Analytics pixel to each page except `talk_map.html`, which is embedded in the index.
 
 ## Build
 
